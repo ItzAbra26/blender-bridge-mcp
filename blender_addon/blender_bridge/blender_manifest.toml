@@ -1,0 +1,18 @@
+schema_version = "1.0.0"
+
+id = "blender_bridge"
+version = "0.1.0"
+name = "Blender Bridge"
+tagline = "Let an AI assistant work live in this Blender session"
+maintainer = "ABSolutions"
+type = "add-on"
+website = "https://github.com/ItzAbra26/blender-bridge-mcp"
+tags = ["Development", "3D View"]
+
+blender_version_min = "4.2.0"
+
+license = ["SPDX:GPL-3.0-or-later"]
+
+[permissions]
+network = "Local-only server (127.0.0.1) that receives commands"
+files = "Stores the session token and viewport screenshots"
