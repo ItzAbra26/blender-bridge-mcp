@@ -1,0 +1,58 @@
+[project]
+name = "blender-bridge-mcp"
+version = "0.1.0"
+description = "MCP server that lets AI assistants build live in Blender with free CC0 assets (Poly Haven, ambientCG, Kenney, Quaternius, Sketchfab)."
+readme = "README.md"
+license = "GPL-3.0-or-later"
+license-files = ["LICENSE"]
+authors = [{ name = "ABSolutions" }]
+requires-python = ">=3.11"
+dependencies = ["mcp>=2.0,<3"]
+keywords = ["blender", "mcp", "model-context-protocol", "claude", "3d", "ai", "polyhaven", "kenney"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Intended Audience :: End Users/Desktop",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Topic :: Multimedia :: Graphics :: 3D Modeling",
+    "Topic :: Multimedia :: Graphics :: 3D Rendering",
+]
+
+[project.urls]
+Homepage = "https://github.com/ItzAbra26/blender-bridge-mcp"
+Issues = "https://github.com/ItzAbra26/blender-bridge-mcp/issues"
+
+[project.scripts]
+blender-bridge-mcp = "blender_bridge_mcp.server:main"
+blender-bridge = "blender_bridge_mcp.cli:main"
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[build-system]
+requires = ["hatchling>=1.26"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/blender_bridge_mcp"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"blender_addon/blender_bridge" = "blender_bridge_mcp/addon/blender_bridge"
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+ignore = ["B008"]
+
+[tool.ruff.lint.per-file-ignores]
+"blender_addon/**" = ["UP"]
+"tests/blender/**" = ["E402"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["network: hits the real asset APIs (deselect with -m 'not network')"]
