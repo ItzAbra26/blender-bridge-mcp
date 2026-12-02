@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+dist/
+build/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+uv.lock
+*.blend1
+# downloaded assets are never committed (licenses do not allow blind redistribution)
+assets/
