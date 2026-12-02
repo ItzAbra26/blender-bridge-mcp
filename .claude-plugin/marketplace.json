@@ -1,0 +1,12 @@
+{
+  "name": "blender-bridge-mcp",
+  "description": "Blender Bridge: build live in Blender with free assets.",
+  "owner": { "name": "ABSolutions" },
+  "plugins": [
+    {
+      "name": "blender-bridge",
+      "source": "./",
+      "description": "MCP server + workflow skill to build 3D scenes live in Blender with free CC0 assets."
+    }
+  ]
+}
